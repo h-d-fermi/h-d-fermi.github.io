@@ -1,0 +1,1 @@
+# Welcome to Large-scale Cosmic Observation(LaSCO) Lab!
