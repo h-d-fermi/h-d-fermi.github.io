@@ -1,0 +1,16 @@
+body {
+	font-family: "Times New Roman", Georgia, serif;
+	text-align: center;
+	background-color: #f1f1f1
+}
+
+p{
+	font-size: 20px;
+}
+
+a{
+	margin: 30px 30px 30px 30px
+}
+li{
+	text-align: left;
+}

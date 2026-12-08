@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>시설 안내</title>
+	<style>
+	:root{
+	  box-sizing:border-box;
+	  padding-top:env(safe-area-inset-top,0px);
+	  padding-bottom:env(safe-area-inset-bottom,0px);
+	  --bg:#f7f7f7; --surface:#ffffff; --ink:#15212c; --muted:#5a6a78; --line:#cfd8e0;
+	  --open:#1f7a64; --winter:#5b6b9a; --closed:#b0721a; --restricted:#a8352f;
+	  --open-bg:#e3f2ee; --winter-bg:#e6eaf5; --closed-bg:#f8eddb; --restricted-bg:#f6e2e0;
+	  color-scheme:light;
+	}
+	@media (prefers-color-scheme:dark){
+	  :root:not([data-theme="light"]){
+		--bg:#0f1720; --surface:#17222d; --ink:#e4ebf1; --muted:#97a8b7; --line:#2b3a48;
+		--open:#5ec4a8; --winter:#9db0e6; --closed:#e2a54f; --restricted:#ec7c75;
+		--open-bg:#16322c; --winter-bg:#232b45; --closed-bg:#352a17; --restricted-bg:#3a1f1e;
+		color-scheme:dark;
+	  }
+	}
+	:root[data-theme="dark"]{
+	  --bg:#0f1720; --surface:#17222d; --ink:#e4ebf1; --muted:#97a8b7; --line:#2b3a48;
+	  --open:#5ec4a8; --winter:#9db0e6; --closed:#e2a54f; --restricted:#ec7c75;
+	  --open-bg:#16322c; --winter-bg:#232b45; --closed-bg:#352a17; --restricted-bg:#3a1f1e;
+	  color-scheme:dark;
+	}
+	html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+	*,*::before,*::after{box-sizing:inherit}
+	body{
+		margin:0;
+		background:var(--bg);
+		color:var(--ink);
+		font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+		line-height:1.65;
+		font-size:16px
+	}
+	main{
+		max-width:1080px;
+		margin:0 auto;
+		padding:40px 20px 64px
+		}
+	h1{font-size:clamp(26px,4.5vw,38px);line-height:1.25;margin:0 0 8px;font-weight:700;letter-spacing:-0.01em}
+	.lede{color:var(--muted);margin:0 0 28px;max-width:60ch}
+	.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 36px;padding:0;list-style:none}
+	.legend li{display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:500}
+	.legend i{width:10px;height:10px;border-radius:0;display:block}
+	.t-open{background:var(--open-bg)} .t-open i{background:var(--open)}
+	.t-winter{background:var(--winter-bg)} .t-winter i{background:var(--winter)}
+	.t-closed{background:var(--closed-bg)} .t-closed i{background:var(--closed)}
+	.t-restricted{background:var(--restricted-bg)} .t-restricted i{background:var(--restricted)}
+	.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+	.zone{background:var(--surface);border:1px solid var(--line);border-radius:0;padding:22px 22px 8px}
+	.zone h2{font-size:20px;margin:0 0 4px;font-weight:700}
+	.zone .where{color:var(--ink);font-size:14px;margin:0 0 16px}
+	.group{margin:0 0 18px}
+	.group h3{font-size:14px;font-weight:700;margin:0 0 8px;color:var(--muted)}
+	.group ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+	.group li{padding:8px 12px;background:var(--cbg);border-radius:0 0 0 0; font-weight: 700}
+	.g-open{--c:var(--open);--cbg:var(--open-bg)}
+	.g-winter{--c:var(--winter);--cbg:var(--winter-bg)}
+	.g-closed{--c:var(--closed);--cbg:var(--closed-bg)}
+	.g-restricted{--c:var(--restricted);--cbg:var(--restricted-bg)}
+	.sub{display:block;font-size:14px;color:var(--ink); font-weight: 400}
+	.here{display:inline-block;margin-left:6px;font-size:13px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--winter)}
+	.link{margin:28px 0 0;padding:16px 20px;border:1px dashed var(--line);border-radius:0;color:var(--muted);font-size:15px}
+	.link strong{color:var(--ink)}
+	.notes{margin:36px 0 0}
+	.notes h2{font-size:18px;margin:0 0 10px}
+	.notes ul{margin:0;padding-left:20px;color:var(--muted)}
+	.notes li{margin:4px 0}
+	@media (max-width:480px){main{padding:28px 16px 48px}}
+	</style>
+</head>
+<body>
+<main>
+  <h1>천문우주센터 시설 안내</h1>
+  <p>방문객의 경우, 비개방 구역은 연구원 동반 시에만 출입 가능합니다.</p>
+  <ul class="legend">
+    <li class="t-open"><i></i>상시 개방</li>
+    <li class="t-winter"><i></i>겨울철 개방</li>
+    <li class="t-closed"><i></i>비개방</li>
+    <li class="t-restricted"><i></i>제한구역</li>
+  </ul>
+
+  <div class="zones">
+
+    <section class="zone">
+      <h2>천문대</h2>
+      <p class="where">시민 개방 구역. 1층과 2층 연결통로로 본관과 이어짐</p>
+      <div class="group g-open"><h3>상시 개방</h3><ul>
+        <li>보조관측실
+			<span class="sub">소형 굴절,반사,반사굴절망원경 여러 대</span>
+		</li>
+        <li>플라네타리움</li>
+        <li>포토존
+			<span class="sub">우리 센터의 마스코트, 더스티가 되어보세요!</span>
+		</li>
+      </ul></div>
+      <div class="group g-winter"><h3>겨울철 개방</h3><ul>
+        <li>주관측실
+			<span class="sub">대형 굴절망원경 1대</span>
+		</li>
+        <li>영상교육실</li>
+        <li>공개 세미나실</li>
+      </ul></div>
+      <div class="group g-closed"><h3>비개방</h3><ul>
+        <li>소규모 세미나실 및 회의실</li>
+        <li>인공위성 관측실
+			<span class="sub">지구 저궤도 위성 추적, 잔해 관측</span>
+		</li>
+      </ul></div>
+    </section>
+
+    <section class="zone">
+      <h2>천문우주센터 본관</h2>
+      <p class="where">연구 구역. 전체 비개방, 출입증 필요</p>
+      <div class="group g-closed"><h3>광학</h3><ul>
+        <li>광학천문학 실험실<span class="sub">대구경 반사망원경, 광시야 서베이 망원경. 천문대 쪽 통로와 연결</span></li>
+      </ul></div>
+      <div class="group g-closed"><h3>관측 운영</h3><ul>
+        <li>통합관측운영실
+			<a href="index.html" class="here" style="text-decoration: none;">
+				관측우주론 연구실
+			</a>
+          <span class="sub">다파장 관측 시스템, 멀티메신저 관측 시스템</span>
+          <span class="sub">원격관측실 포함: 외부 망원경 원격 조종</span></li>
+      </ul></div>
+      <div class="group g-closed"><h3>데이터 및 기반시설</h3><ul>
+        <li>우주영상처리 실험실</li>
+        <li>전파천문학 실험실</li>
+        <li>전산실<span class="sub">전파 잡음 차폐 구조</span></li>
+        <li>세미나실 및 회의실<span class="sub">대형: 20인, 중형: 12인, 소형: 8인</span></li>
+        <li>Space Systems R&amp;D Center<span class="sub">대학 컨소시엄과 연방 지원금으로 운영, 출입구 별도</span></li>
+      </ul></div>
+    </section>
+
+    <section class="zone">
+      <h2>부지 가장자리</h2>
+      <p class="where">본관 밖. 전파 간섭을 피해 외곽에 배치되어 있음</p>
+      <div class="group g-restricted"><h3>전파 송수신 및 통신</h3><ul>
+        <li>지상국 안테나<span class="sub">우주영상처리 실험실 소속, 우주망원경 통신</span></li>
+        <li>소형 전파망원경<span class="sub">전파천문학 실험실 소속, 교육 및 시험용</span></li>
+      </ul></div>
+    </section>
+
+    <section class="zone">
+      <h2>천문우주센터 별관</h2>
+      <p class="where">본관에서 수 km. 개인 차량 또는 셔틀버스로 이동해야 하는 완전 제한 구역</p>
+      <div class="group g-restricted"><h3>제한구역</h3><ul>
+        <li>전파천문학 실험실<span class="sub">대형 전파망원경. 휴대전화 전원 차단</span></li>
+      </ul></div>
+    </section>
+
+  </div>
+</main>
+</body>
+</html>
